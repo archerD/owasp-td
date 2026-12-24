@@ -48,7 +48,8 @@
               "hasOpenThreats": false,
               "crossingFlows": [
                 "30d72723-3986-45f4-8cfe-5ec851a0ce3f",
-                "00839f13-5cd0-4ae4-b6ba-07c29a34e91a"
+                "00839f13-5cd0-4ae4-b6ba-07c29a34e91a",
+                "24e23d10-09c5-406f-9a71-8daba6885c2b"
               ],
               "containedElements": [
                 "5398d598-dbb3-4562-a972-95e6e6fc30d3",
@@ -83,18 +84,20 @@
               "hasOpenThreats": false,
               "crossingFlows": [
                 "30d72723-3986-45f4-8cfe-5ec851a0ce3f",
-                "00839f13-5cd0-4ae4-b6ba-07c29a34e91a"
+                "00839f13-5cd0-4ae4-b6ba-07c29a34e91a",
+                "24e23d10-09c5-406f-9a71-8daba6885c2b"
               ],
               "containedElements": [
                 "398c0e5d-1711-44be-9d74-26d0a1a258cc",
-                "7688dea1-5b6b-4f6f-b492-dd8c5900706a"
+                "7688dea1-5b6b-4f6f-b492-dd8c5900706a",
+                "73688753-73a5-4733-bb1f-02da093003d7"
               ]
             }
           },
           {
             "position": {
-              "x": 145,
-              "y": 390
+              "x": 140,
+              "y": 380.0000000000001
             },
             "size": {
               "width": 100,
@@ -216,7 +219,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "The request could be adversarially designed to appear as one thing but be classified as another.",
-                  "mitigation": "Improve detector, improve classifier defenses.",
+                  "mitigation": "Improve detector, improve classifier defenses against any discovered attacks.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 8,
@@ -225,7 +228,7 @@
               ],
               "threatFrequency": {
                 "spoofing": 0,
-                "tampering": 3,
+                "tampering": 4,
                 "repudiation": 0,
                 "informationDisclosure": 0,
                 "denialOfService": 0,
@@ -386,12 +389,12 @@
             },
             "attrs": {
               "text": {
-                "text": "User"
+                "text": "User/Service"
               },
               "body": {
                 "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeDasharray": "4 3"
               }
             },
             "visible": true,
@@ -482,10 +485,10 @@
             "zIndex": 2,
             "data": {
               "type": "tm.Actor",
-              "name": "User",
+              "name": "User/Service",
               "description": "",
               "isTrustBoundary": false,
-              "outOfScope": false,
+              "outOfScope": true,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "providesAuthentication": false,
@@ -617,7 +620,7 @@
                   "severity": "Medium",
                   "type": "Denial of service",
                   "description": "Coordinator could be overwhelmed by requests by an attacker.",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "mitigation": "Add rate limiting to clients, use a something like fail2ban to restrict problematic IP addresses, make server private so that users go through a different server to access this one.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 6,
@@ -629,7 +632,7 @@
                 "tampering": 0,
                 "repudiation": 0,
                 "informationDisclosure": 0,
-                "denialOfService": 1,
+                "denialOfService": 2,
                 "elevationOfPrivilege": 0
               }
             }
@@ -643,7 +646,7 @@
                   "name": "block"
                 },
                 "sourceMarker": {
-                  "name": ""
+                  "name": "block"
                 },
                 "strokeDasharray": null
               }
@@ -654,13 +657,13 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Model request",
+              "name": "Model request and response",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "isBidirectional": false,
+              "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
@@ -671,7 +674,7 @@
               ]
             },
             "labels": [
-              "Model request"
+              "Model request and response"
             ],
             "id": "30d72723-3986-45f4-8cfe-5ec851a0ce3f",
             "source": {
@@ -683,10 +686,6 @@
               "port": "1da223a4-26b5-428e-9b67-60fb6fcefee2"
             },
             "vertices": [
-              {
-                "x": 670,
-                "y": 190
-              },
               {
                 "x": 580,
                 "y": 210
@@ -788,7 +787,7 @@
                   "severity": "Low",
                   "type": "Information disclosure",
                   "description": "Interception of logs/alerts as they are generated.",
-                  "mitigation": "Ensure logging output is secure",
+                  "mitigation": "Ensure logging output is secure behind some kind of (post quantum?) encryption.\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 1,
@@ -801,7 +800,7 @@
                   "severity": "Medium",
                   "type": "Denial of service",
                   "description": "Logs of attacks being blocked from delivery.",
-                  "mitigation": "",
+                  "mitigation": "Have a ping-pong to ensure client is still connected?\nAlert admin when not connected.\nBackup of logs on server that can be exported later.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 5,
@@ -814,8 +813,8 @@
               ],
               "threatFrequency": {
                 "tampering": 1,
-                "informationDisclosure": 2,
-                "denialOfService": 1
+                "informationDisclosure": 3,
+                "denialOfService": 2
               }
             },
             "labels": [
@@ -832,16 +831,8 @@
             },
             "vertices": [
               {
-                "x": 490,
-                "y": 420
-              },
-              {
-                "x": 510,
-                "y": 440
-              },
-              {
-                "x": 540,
-                "y": 460
+                "x": 500,
+                "y": 450
               }
             ]
           },
@@ -898,9 +889,116 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Updates/\nMaintenance",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "d2aee730-5cdc-4ea1-8d58-1b1c9dfa32da",
+                "c4e683ac-4b26-49e0-bde3-ac92f656dc6f"
+              ]
+            },
+            "labels": [
+              "Updates/\nMaintenance"
+            ],
+            "id": "24e23d10-09c5-406f-9a71-8daba6885c2b",
+            "source": {
+              "cell": "73688753-73a5-4733-bb1f-02da093003d7",
+              "port": "cb0db1b0-5cca-44dc-b123-d00f9840bcbc"
+            },
+            "target": {
+              "cell": "48420a96-6af1-4905-a51a-39524092e8a9",
+              "port": "1da223a4-26b5-428e-9b67-60fb6fcefee2"
+            },
+            "vertices": [
+              {
+                "x": 500,
+                "y": 335
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Monitoring",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Monitoring"
+            ],
+            "id": "5c49bf3e-073c-4909-be10-509d8763b2c4",
+            "source": {
+              "cell": "73688753-73a5-4733-bb1f-02da093003d7",
+              "port": "6f6e22fb-f5b2-4380-9da1-6bbf9a51fd95"
+            },
+            "target": {
+              "cell": "7688dea1-5b6b-4f6f-b492-dd8c5900706a",
+              "port": "1da223a4-26b5-428e-9b67-60fb6fcefee2"
+            },
+            "vertices": [
+              {
+                "x": 780,
+                "y": 460
+              }
+            ]
+          },
+          {
             "position": {
-              "x": 614,
-              "y": 415
+              "x": 604,
+              "y": 430.0000000000007
             },
             "size": {
               "width": 140,
@@ -1016,12 +1114,147 @@
               "privilegeLevel": "",
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 744,
+              "y": 305.0000000000007
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "System Admin"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "96e76c69-5901-4f62-92bc-4b95bed71915"
+                },
+                {
+                  "group": "right",
+                  "id": "c804d52f-d929-4b8a-8ad0-972d1e1bc319"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6f6e22fb-f5b2-4380-9da1-6bbf9a51fd95"
+                },
+                {
+                  "group": "left",
+                  "id": "cb0db1b0-5cca-44dc-b123-d00f9840bcbc"
+                }
+              ]
+            },
+            "id": "73688753-73a5-4733-bb1f-02da093003d7",
+            "zIndex": 12,
+            "data": {
+              "type": "tm.Actor",
+              "name": "System Admin",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "6286a537-afea-47e9-8304-3341998b9ebc",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Stolen/leaked credentials",
+                  "mitigation": "Eduacate admins to social hacking risks, password hygenie.\nRemove old keys/credentials, restrict unnecessary access.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 2,
+                "repudiation": 0
+              }
+            }
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 9
+    "threatTop": 10
   }
 }
